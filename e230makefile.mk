@@ -6,7 +6,7 @@ TARGETS_$(MCU) := $(call get_targets,$(MCU))
 HAL_FOLDER_$(MCU) := $(HAL_FOLDER)/$(call lc,$(MCU))
 
 MCU_$(MCU) := -mfloat-abi=soft -mthumb -mcpu=cortex-m23
-LDSCRIPT_$(MCU) := $(wildcard $(HAL_FOLDER_$(MCU))/*.ld)
+LDSCRIPT_$(MCU) := $(HAL_FOLDER_$(MCU))/GD32E230K8_FLASH_KEIL_MATCH.ld
 
 SRC_BASE_DIR_$(MCU) := \
 	$(HAL_FOLDER_$(MCU))/Drivers/CMSIS/Source \

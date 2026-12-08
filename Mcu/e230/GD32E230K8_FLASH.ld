@@ -2,7 +2,13 @@
 ENTRY(Reset_Handler)
 
 /* Highest address of the user mode stack */
-_estack = 0x20002000;    /* end of RAM */
+_estack = 0x20001FE0;    /* just below the end of RAM, see below */
+/* The version-1 bootloader on early CrawlMaster V3 / 2-in-1 boards pops five
+ * words from the application's stack before it jumps to the application. With
+ * the stack top at the end of RAM it reads past the end of RAM and faults, so
+ * the ESC never starts. Keep _estack at least 24 bytes below the end of the
+ * 8 KB RAM (0x20002000). */
+ASSERT(_estack <= 0x20001FE8, "E230: _estack must be at or below 0x20001FE8 (version-1 bootloader)")
 
 
 /* Generate a link error if heap and stack don't fit into RAM */
